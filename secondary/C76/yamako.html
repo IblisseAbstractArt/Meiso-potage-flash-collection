@@ -123,7 +123,7 @@
             overflow: hidden;
             position: relative;
             border: 2px solid #222;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
             filter: url(#vhs-rgb-classic); 
             will-change: filter;
         }
@@ -145,8 +145,8 @@
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
             
-            box-shadow: inset 0 0 80px rgba(0,0,0,0.85),
-                        inset 0 0 20px rgba(0,0,0,1);
+            box-shadow: inset 0 0 86px rgba(0,0,0,0.85),
+                        inset 0 0 86px rgba(0,0,0,1);
             background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
                         linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
             background-size: 100% 6px, 5px 100%;
@@ -297,7 +297,7 @@
     </filter>
     <filter id="bulge-effect" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
         <feImage id="bulge-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="displacement-map"/>
-        <feDisplacementMap in="SourceGraphic" in2="displacement-map" scale="42" xChannelSelector="R" yChannelSelector="G"/>
+        <feDisplacementMap in="SourceGraphic" in2="displacement-map" scale="-86" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
 </svg>
 
@@ -319,7 +319,7 @@
   
   <div id="visual3">
     <div id="ruffle-container">
-      <embed src="swf/yamako.swf" quality="low" wmode="opaque" width="640" height="480" type="application/x-shockwave-flash" />
+      <embed src="yamako.swf" quality="low" wmode="opaque" width="640" height="480" type="application/x-shockwave-flash" />
     </div>
   </div>
 
