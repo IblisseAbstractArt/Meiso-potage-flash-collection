@@ -380,9 +380,6 @@
 document.addEventListener('DOMContentLoaded', function() {
     const toggleButton = document.getElementById('visuals-toggle');
     const body = document.body;
-
-    // Create a radial displacement map: the green and red channels encode
-    // outward movement from the center, producing a convex-lens bulge.
     const mapCanvas = document.createElement('canvas');
     const mapWidth = 640;
     const mapHeight = 480;
