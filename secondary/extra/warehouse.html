@@ -237,8 +237,8 @@
         }
 
         #ruffle-container {
-            width: 640px;
-            height: 480px;
+            width: 698px;
+            height: 250px;
             filter: url(#bulge-effect);
             will-change: filter;
         }
@@ -288,10 +288,10 @@
 
 <svg style="display: none;">
     <filter id="vhs-rgb-classic">
-        <feOffset in="SourceGraphic" dx="6" dy="0" result="red-p"/>
+        <feOffset in="SourceGraphic" dx="5" dy="0" result="red-p"/>
         <feColorMatrix in="red-p" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
         <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
-        <feOffset in="SourceGraphic" dx="-6" dy="0" result="blue-p"/>
+        <feOffset in="SourceGraphic" dx="-5" dy="0" result="blue-p"/>
         <feColorMatrix in="blue-p" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
         <feBlend mode="screen" in="r" in2="g" result="rg"/>
         <feBlend mode="screen" in="rg" in2="b"/>
@@ -380,8 +380,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const toggleButton = document.getElementById('visuals-toggle');
     const body = document.body;
     const mapCanvas = document.createElement('canvas');
-    const mapWidth = 640;
-    const mapHeight = 480;
+    const mapWidth = 698;
+    const mapHeight = 250;
     mapCanvas.width = mapWidth;
     mapCanvas.height = mapHeight;
     const context = mapCanvas.getContext('2d');
