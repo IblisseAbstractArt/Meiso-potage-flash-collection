@@ -235,6 +235,53 @@
         body.visuals-disabled #visual3::after {
             display: none !important;
         }
+
+        #ruffle-container {
+            width: 640px;
+            height: 480px;
+            filter: url(#bulge-effect);
+            will-change: filter;
+        }
+
+        #ruffle-container embed {
+            display: block;
+        }
+
+        #media-controls {
+            width: 480px;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        #media-controls a {
+            display: block;
+            width: 100px;
+            height: 100px;
+        }
+
+        #media-controls a img {
+            display: block;
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        #media-controls a:hover {
+            opacity: 0.75;
+        }
+
+        @media (max-width: 520px) {
+            #media-controls {
+                width: 100%;
+                padding: 0 8px;
+            }
+        }
+
+        body.visuals-disabled #ruffle-container {
+            filter: none !important;
+        }
     </style>
 </head>
 <body>
@@ -248,6 +295,10 @@
         <feColorMatrix in="blue-p" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
         <feBlend mode="screen" in="r" in2="g" result="rg"/>
         <feBlend mode="screen" in="rg" in2="b"/>
+    </filter>
+    <filter id="bulge-effect" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+        <feImage id="bulge-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="displacement-map"/>
+        <feDisplacementMap in="SourceGraphic" in2="displacement-map" scale="-86" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
 </svg>
 
@@ -268,12 +319,22 @@
   </div>
   
   <div id="visual3">
+  <div id="ruffle-container">
   <embed src="swf/danbooru4.swf" quality="low" wmode="opaque" width="640" height="480" type="application/x-shockwave-flash" />
   </div>
+  </div>
 
+  <div id="media-controls" aria-label="Animation navigation">
+  <a href="dan3.html" aria-label="Previous animation">
+    <img src="../layout/srt_prev.png" alt="Previous">
+  </a>
   <button id="visuals-toggle" aria-label="Toggle visual effects" title="Toggle VHS/CRT effects">
     <img src="../layout/str_visuals_button.png" alt="Toggle Visuals"/>
   </button>
+  <a href="dan5.html" aria-label="Next animation">
+    <img src="../layout/srt_next.png" alt="Next">
+  </a>
+</div>
 
   <div id="content">
     <div id="info" class="clearfix">
@@ -318,17 +379,43 @@
 document.addEventListener('DOMContentLoaded', function() {
     const toggleButton = document.getElementById('visuals-toggle');
     const body = document.body;
+    const mapCanvas = document.createElement('canvas');
+    const mapWidth = 640;
+    const mapHeight = 480;
+    mapCanvas.width = mapWidth;
+    mapCanvas.height = mapHeight;
+    const context = mapCanvas.getContext('2d');
+    const image = context.createImageData(mapWidth, mapHeight);
+    const centerX = (mapWidth - 1) / 2;
+    const centerY = (mapHeight - 1) / 2;
+    const radius = Math.sqrt(centerX * centerX + centerY * centerY);
+
+    for (let y = 0; y < mapHeight; y++) {
+        for (let x = 0; x < mapWidth; x++) {
+            const dx = (x - centerX) / radius;
+            const dy = (y - centerY) / radius;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            const falloff = Math.pow(Math.max(0, 1 - distance * distance), 2);
+            const offset = (y * mapWidth + x) * 4;
+            image.data[offset] = Math.max(0, Math.min(255, 128 + dx * falloff * 120));
+            image.data[offset + 1] = Math.max(0, Math.min(255, 128 + dy * falloff * 120));
+            image.data[offset + 2] = 128;
+            image.data[offset + 3] = 255;
+        }
+    }
+    context.putImageData(image, 0, 0);
+    document.getElementById('bulge-map').setAttribute('href', mapCanvas.toDataURL('image/png'));
 
     let visualsEnabled = localStorage.getItem('visualsEnabled') !== 'false';
-    
+
     updateVisualsState();
-    
+
     toggleButton.addEventListener('click', function() {
         visualsEnabled = !visualsEnabled;
         localStorage.setItem('visualsEnabled', visualsEnabled);
         updateVisualsState();
     });
-    
+
     function updateVisualsState() {
         if (visualsEnabled) {
             body.classList.remove('visuals-disabled');
